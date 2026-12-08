@@ -2,7 +2,7 @@
 
 You can see below the API reference of this module.
 
-### `Idea(path, callback)`
+### `Idea(path, callback)` <sup><small><kbd>function</kbd></small></sup>
 
 #### Params
 - **String** `path`: The path to the JSON file where your ideas will be stored (default: `~/.ideas.json`).
@@ -11,7 +11,8 @@ You can see below the API reference of this module.
 #### Return
 - **Idea** The `Idea` instance.
 
-### `list(callback)`
+### `list(callback)` <sup><small><kbd>function</kbd></small></sup>
+
 Lists all ideas.
 
 #### Params
@@ -20,7 +21,8 @@ Lists all ideas.
 #### Return
 - **Idea** The `Idea` instance.
 
-### `filter(filters, callback)`
+### `filter(filters, callback)` <sup><small><kbd>function</kbd></small></sup>
+
 Filters ideas.
 
 #### Params
@@ -30,7 +32,7 @@ Filters ideas.
 #### Return
 - **Idea** The `Idea` instance.
 
-### `create(idea, callback)`
+### `create(idea, callback)` <sup><small><kbd>function</kbd></small></sup>
 
 #### Params
 - **String** `idea`: The idea you have.
@@ -39,7 +41,8 @@ Filters ideas.
 #### Return
 - **Idea** The `Idea` instance.
 
-### `solve(id, callback)`
+### `solve(id, callback)` <sup><small><kbd>function</kbd></small></sup>
+
 Solves an idea.
 
 #### Params
@@ -49,7 +52,7 @@ Solves an idea.
 #### Return
 - **Idea** The `Idea` instance.
 
-### `remove(id, callback)`
+### `remove(id, callback)` <sup><small><kbd>function</kbd></small></sup>
 
 #### Params
 - **String** `id`: The idea id.
@@ -58,7 +61,8 @@ Solves an idea.
 #### Return
 - **Idea** The `Idea` instance.
 
-### `save(callback)`
+### `save(callback)` <sup><small><kbd>function</kbd></small></sup>
+
 Saves the ideas in the file.
 
 #### Params
