@@ -26,14 +26,45 @@ Table.defaults.marks = {
   , mm: "┼"
 };
 
-function display(arr) {
-    if (!arr.length) {
-        return logger.log("No ideas fetched.", "info");
-    }
-    var tbl = new Table()
-      , i = 0
-      , c = 0
-      ;
+/**
+ * wrapText
+ * Wraps the text so that no line is longer than `width` characters.
+ *
+ * @name wrapText
+ * @function
+ * @param {String} text The text to wrap.
+ * @param {Number} width The maximum line length.
+ * @return {String} The wrapped text.
+ */
+function wrapText(text, width) {
+    return String(text).split("\n").map(paragraph => {
+        var lines = []
+          , line = ""
+          ;
+
+        paragraph.split(" ").forEach(word => {
+            while (word.length > width) {
+                if (line) { lines.push(line); line = ""; }
+                lines.push(word.slice(0, width));
+                word = word.slice(width);
+            }
+            if (!line) {
+                line = word;
+            } else if (line.length + 1 + word.length <= width) {
+                line += " " + word;
+            } else {
+                lines.push(line);
+                line = word;
+            }
+        });
+
+        lines.push(line);
+        return lines.join("\n");
+    }).join("\n");
+}
+
+function renderTable(arr, ideaWidth) {
+    var tbl = new Table();
 
     tbl.addRow([
         couleurs("Id").bold()
@@ -42,13 +73,37 @@ function display(arr) {
       , couleurs("Idea").bold()
     ]);
 
-    for (; i < arr.length; ++i) {
-        c = arr[i];
-        c.date = new Daty(c.date).format("dddd, MM/DD/YYYY");
-        tbl.addRow([c.id + 1, c.date, c.state, c.idea]);
+    arr.forEach(c => {
+        tbl.addRow([
+            c.id + 1
+          , new Daty(c.date).format("dddd, MM/DD/YYYY")
+          , c.state
+          , ideaWidth ? wrapText(c.idea, ideaWidth) : c.idea
+        ]);
+    });
+
+    return ansiParser.removeAnsi(tbl.toString());
+}
+
+function display(arr) {
+    if (!arr.length) {
+        return logger.log("No ideas fetched.", "info");
     }
 
-    console.log(ansiParser.removeAnsi(tbl.toString()));
+    var output = renderTable(arr)
+      , columns = process.stdout.columns
+      , firstLine = output.split("\n")[0]
+      ;
+
+    // Wrap the ideas if the table doesn't fit in the terminal
+    if (columns && firstLine.length > columns) {
+        var ideaColWidth = firstLine.length - firstLine.lastIndexOf(Table.defaults.marks.mt) - 2
+          , fixedWidth = firstLine.length - ideaColWidth
+          ;
+        output = renderTable(arr, Math.max(columns - fixedWidth, 10));
+    }
+
+    console.log(output);
 }
 
 var idea = new Idea(err => {
